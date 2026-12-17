@@ -1,0 +1,91 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-linia}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-linia-local}
+      POSTGRES_DB: ${POSTGRES_DB:-linia}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  backend:
+    build: ./backend
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_USER: ${POSTGRES_USER:-linia}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-linia-local}
+      POSTGRES_DB: ${POSTGRES_DB:-linia}
+      SECRET_KEY: ${SECRET_KEY:-}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost,http://localhost:5173}
+      DEFAULT_TIMEZONE: ${DEFAULT_TIMEZONE:-Europe/Moscow}
+      ROOM_EARLY_MINUTES: ${ROOM_EARLY_MINUTES:-10}
+      MAX_FILE_MB: ${MAX_FILE_MB:-10}
+      ACCESS_TTL_MINUTES: ${ACCESS_TTL_MINUTES:-15}
+      REFRESH_TTL_DAYS: ${REFRESH_TTL_DAYS:-14}
+      REMINDER_INTERVAL_SECONDS: ${REMINDER_INTERVAL_SECONDS:-20}
+      STUN_URL: ${STUN_URL:-}
+      TURN_URL: ${TURN_URL:-}
+      TURN_USERNAME: ${TURN_USERNAME:-}
+      TURN_PASSWORD: ${TURN_PASSWORD:-}
+      UPLOAD_DIR: /data/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - uploads:/data/uploads
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2).close()"]
+      interval: 4s
+      timeout: 3s
+      retries: 20
+  frontend:
+    build: ./frontend
+    command: ["sh", "-ec", "find /site -mindepth 1 -maxdepth 1 -exec rm -rf {} + && cp -a /app/dist/. /site/"]
+    volumes:
+      - frontend_build:/site
+  nginx:
+    image: nginx:1.28-alpine
+    depends_on:
+      frontend:
+        condition: service_completed_successfully
+      backend:
+        condition: service_healthy
+    environment:
+      MAX_REQUEST_MB: ${MAX_REQUEST_MB:-12}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - frontend_build:/usr/share/nginx/html:ro
+      - ./nginx/nginx.conf:/etc/nginx/templates/default.conf.template:ro
+      - ./nginx/certs:/etc/nginx/certs:ro
+  turn:
+    image: coturn/coturn:4.19.1
+    profiles: ["turn"]
+    command:
+      - --no-cli
+      - --no-tls
+      - --no-dtls
+      - --fingerprint
+      - --lt-cred-mech
+      - --realm=linia
+      - --user=${TURN_USERNAME:-}:${TURN_PASSWORD:-}
+      - --external-ip=${TURN_EXTERNAL_IP:-}
+      - --min-port=49160
+      - --max-port=49200
+      - --no-loopback-peers
+      - --no-multicast-peers
+    ports:
+      - "3478:3478/tcp"
+      - "3478:3478/udp"
+      - "49160-49200:49160-49200/udp"
+
+volumes:
+  pgdata:
+  uploads:
+  frontend_build:

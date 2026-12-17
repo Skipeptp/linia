@@ -1,0 +1,11 @@
+.env
+__pycache__/
+.pytest_cache/
+.venv/
+node_modules/
+dist/
+*.pyc
+/nginx/certs/*
+!/nginx/certs/.gitkeep
+/backend/app/media/uploads/*
+!/backend/app/media/uploads/.gitkeep

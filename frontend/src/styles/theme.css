@@ -1,0 +1,29 @@
+:root {
+  color-scheme: light;
+  --ink:#25312d; --muted:#849089; --line:#e3e8e3; --green:#38664c;
+  --green-hover:#295139; --bg:#f6f7f4; --panel:#fff; --on-green:#fff;
+  --logo-dot:#609275; --nav-active-bg:#eaf0e9; --nav-active-text:#31553e; --nav-hover:#f0f3ee;
+  --avatar-bg:#e8eddd; --avatar-text:#5b7041; --slot-bg:#edf3e9; --slot-border:#b9cdb0; --slot-text:#839778;
+  --event-bg:#eaf1e5; --event-border:#cbd8c4; --event-accent:#789c65; --event-title:#354b30;
+  --event-blue-bg:#edf2f6; --event-blue-accent:#91a7b7; --event-done-bg:#f1f2ee; --event-done-accent:#a6afa0;
+  --today-head-bg:#eff4e9; --today-text:#517246; --today-col-bg:#f5f8f0; --now-line:#b68060; --toast-bg:#304737;
+  --pill-bg:#edf3e8; --pill-text:#638252; --pill-gray-bg:#f0f1ee; --pill-gray-text:#899186;
+  --pill-orange-bg:#faf0e5; --pill-orange-text:#ad885b; --tool-active-bg:#eaf0e4; --tool-active-text:#41663a;
+  --message-bg:#f2f4ed; --message-mine-bg:#eaf0e4; --video-bg:#e9ede3; --modal-overlay:#20312455;
+  --hint:#596b61; --danger:#9b3735; --danger-bg:#faeae7; --focus:#587d68;
+  --board-paper:#fff; --board-grid:#dfe7df; --board-ink:#25312d;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink:#e7eee9; --muted:#a9b8af; --line:#35443b; --green:#80b794;
+  --green-hover:#9bccaa; --bg:#18211c; --panel:#222d26; --on-green:#142118;
+  --logo-dot:#8abd9b; --nav-active-bg:#304238; --nav-active-text:#bbdfc6; --nav-hover:#293a30;
+  --avatar-bg:#384834; --avatar-text:#c1d5ac; --slot-bg:#29392b; --slot-border:#516b51; --slot-text:#b7c8b3;
+  --event-bg:#344537; --event-border:#4c664e; --event-accent:#8ca97a; --event-title:#d3dec9;
+  --event-blue-bg:#293940; --event-blue-accent:#8faab9; --event-done-bg:#363b34; --event-done-accent:#a6afa0;
+  --today-head-bg:#304033; --today-text:#c4dfbc; --today-col-bg:#243026; --now-line:#d39d7c; --toast-bg:#375845;
+  --pill-bg:#384936; --pill-text:#cee0c4; --pill-gray-bg:#363e37; --pill-gray-text:#c2cfc0;
+  --pill-orange-bg:#4a392b; --pill-orange-text:#e6c6a5; --tool-active-bg:#3c503e; --tool-active-text:#c4dfc0;
+  --message-bg:#2e3a30; --message-mine-bg:#344939; --video-bg:#344437; --modal-overlay:#0c150dc0;
+  --hint:#b0c1b6; --danger:#ffb4a9; --danger-bg:#512d2d; --focus:#99cfad;
+}

@@ -1,0 +1,16 @@
+fastapi==0.115.12
+uvicorn==0.34.2
+websockets==15.0.1
+SQLAlchemy==2.0.41
+asyncpg==0.30.0
+alembic==1.15.2
+pydantic==2.11.5
+pydantic-settings==2.9.1
+argon2-cffi==23.1.0
+PyJWT==2.10.1
+email-validator==2.2.0
+python-multipart==0.0.22
+Pillow==11.3.0
+pypdfium2==5.13.0
+pytest==8.4.2
+httpx==0.28.1
